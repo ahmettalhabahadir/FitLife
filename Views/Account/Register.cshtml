@@ -1,0 +1,65 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Kayıt Ol";
+    Layout = "_LandingLayout";
+}
+
+<div class="min-vh-100 d-flex align-items-center justify-content-center bg-light p-3">
+    <div class="bg-white rounded-4 shadow-lg border w-100" style="max-width: 450px; padding: 2rem;">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold mb-2">Aramıza Katılın</h2>
+            <p class="text-muted mb-0">Sağlıklı bir yaşama ilk adımı atın</p>
+        </div>
+        
+        <form asp-action="Register" asp-controller="Account" method="post">
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+            
+            <div class="row mb-3">
+                <div class="col-6">
+                    <label asp-for="FirstName" class="form-label fw-semibold">Ad</label>
+                    <input asp-for="FirstName" class="form-control" placeholder="Adınız" />
+                    <span asp-validation-for="FirstName" class="text-danger"></span>
+                </div>
+                <div class="col-6">
+                    <label asp-for="LastName" class="form-label fw-semibold">Soyad</label>
+                    <input asp-for="LastName" class="form-control" placeholder="Soyadınız" />
+                    <span asp-validation-for="LastName" class="text-danger"></span>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label fw-semibold">E-Posta</label>
+                <input asp-for="Email" class="form-control" placeholder="ad@ornek.com" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label fw-semibold">Şifre</label>
+                <input asp-for="Password" class="form-control" placeholder="••••••" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+            
+            <div class="mb-4">
+                <label asp-for="ConfirmPassword" class="form-label fw-semibold">Şifre Tekrar</label>
+                <input asp-for="ConfirmPassword" class="form-control" placeholder="••••••" />
+                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-lg w-100 shadow-sm mb-3">Kayıt Ol</button>
+        </form>
+        
+        <div class="text-center mt-4">
+            <p class="text-muted mb-2">
+                Zaten hesabınız var mı? 
+                <a href="@Url.Action("Login", "Account")" class="text-primary fw-bold text-decoration-none">Giriş Yap</a>
+            </p>
+            <a href="@Url.Action("Index", "Home")" class="text-muted text-decoration-none small">
+                <i class="bi bi-arrow-left"></i> Ana Sayfaya Dön
+            </a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

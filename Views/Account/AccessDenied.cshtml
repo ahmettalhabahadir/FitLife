@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "Erişim Reddedildi";
+    Layout = "_LandingLayout";
+}
+
+<div class="min-vh-100 d-flex align-items-center justify-content-center bg-light">
+    <div class="text-center">
+        <h1 class="display-1 text-danger">403</h1>
+        <h2 class="mb-4">Erişim Reddedildi</h2>
+        <p class="text-muted mb-4">Bu sayfaya erişim yetkiniz bulunmamaktadır.</p>
+        <a href="@Url.Action("Index", "Home")" class="btn btn-primary">Ana Sayfaya Dön</a>
+    </div>
+</div>

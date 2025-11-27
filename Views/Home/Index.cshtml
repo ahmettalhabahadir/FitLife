@@ -1,0 +1,65 @@
+@{
+    ViewData["Title"] = "Ana Sayfa";
+    Layout = "_LandingLayout";
+}
+
+<div class="min-vh-100 d-flex flex-column">
+    <header class="px-4 py-3 bg-white shadow-sm d-flex justify-content-between align-items-center sticky-top border-bottom">
+        <div class="d-flex align-items-center gap-2">
+            <div class="bg-primary rounded p-2 text-white fw-bold shadow-sm">SF</div>
+            <span class="fs-5 fw-bold text-dark">Sakarya Fit</span>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="@Url.Action("Login", "Account")" class="btn btn-outline-primary">Giriş Yap</a>
+            <a href="@Url.Action("Register", "Account")" class="btn btn-primary">Kayıt Ol</a>
+        </div>
+    </header>
+
+    <main class="flex-grow-1 bg-white">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="mb-4">
+                        <span class="badge bg-primary-subtle text-primary px-3 py-2">YENİ NESİL SPOR SALONU YÖNETİMİ</span>
+                    </div>
+                    <h1 class="display-4 fw-bold mb-4">
+                        Hayalindeki Vücuda <span class="text-primary">Yapay Zeka</span> ile Ulaş
+                    </h1>
+                    <p class="lead text-muted mb-4">
+                        Sakarya Fit Spor Salonu'nun geliştirdiği yapay zeka destekli sistem ile randevularınızı planlayın, antrenörlerimizi keşfedin ve vücut analizinizi yaparak size özel diyet/antrenman programları alın.
+                    </p>
+                    <div class="d-flex flex-column flex-sm-row gap-3 mb-5">
+                        <a href="@Url.Action("Register", "Account")" class="btn btn-primary btn-lg shadow-sm">Hemen Üye Ol</a>
+                        <a href="@Url.Action("Login", "Account")" class="btn btn-outline-secondary btn-lg">Zaten Üyeyim</a>
+                    </div>
+                    <div class="row g-4 pt-4 border-top">
+                        <div class="col-4">
+                            <div class="fs-3 fw-bold">5+</div>
+                            <div class="text-muted small">Uzman Eğitmen</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="fs-3 fw-bold">AI</div>
+                            <div class="text-muted small">Vücut Analizi</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="fs-3 fw-bold">7/24</div>
+                            <div class="text-muted small">Online Randevu</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="position-relative">
+                        <div class="position-absolute top-0 start-0 w-100 h-100 bg-primary bg-opacity-10 rounded-circle blur" style="filter: blur(60px); transform: translate(-20px, -20px);"></div>
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                             alt="Gym Interior" 
+                             class="position-relative rounded-4 shadow-lg w-100 border border-4 border-white" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-light py-4 text-center border-top">
+        <p class="mb-0">&copy; 2025 Sakarya Fit Yönetim Paneli. Tüm hakları saklıdır.</p>
+    </footer>
+</div>
