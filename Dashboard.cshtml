@@ -1,0 +1,127 @@
+@model IEnumerable<FitLife.Models.Trainer>
+
+@{
+    ViewData["Title"] = "Admin Paneli";
+    var activeTab = ViewBag.ActiveTab ?? "trainers";
+}
+
+<div class="container py-5">
+    <div
+        class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4">
+        <div>
+            <h1 class="h2 fw-bold">Admin Paneli</h1>
+            <p class="text-muted mb-0">FitLife sistem yönetimi merkezi.</p>
+        </div>
+        <div class="btn-group bg-white shadow-sm rounded border">
+            <a href="@Url.Action("Dashboard", "Admin", new { tab = "trainers" })"
+                class="btn @(activeTab == "trainers" ? "btn-primary" : "btn-light")">
+                <i class="bi bi-people-fill"></i> Eğitmen Yönetimi
+            </a>
+            @* Gelecekteki sekmeler için örnek:
+            <a href="@Url.Action("Dashboard", "Admin", new { tab = "services" })"
+               class="btn @(activeTab == "services" ? "btn-primary" : "btn-light")">
+                <i class="bi bi-box"></i> Hizmet Yönetimi
+            </a>
+            <a href="@Url.Action("Dashboard", "Admin", new { tab = "members" })"
+               class="btn @(activeTab == "members" ? "btn-primary" : "btn-light")">
+                <i class="bi bi-person-lines-fill"></i> Üye Listesi
+            </a>
+            *@
+        </div>
+    </div>
+
+    <!-- Bildirim Mesajları -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    @if (activeTab == "trainers")
+    {
+        <div class="row g-5">
+            <!-- Yeni Eğitmen Ekleme Formu -->
+            <div class="col-lg-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="bi bi-person-plus-fill me-2"></i>Yeni Eğitmen Ekle</h5>
+                    </div>
+                    <div class="card-body">
+                        <form asp-action="AddTrainer" asp-controller="Admin" method="post">
+                            @Html.AntiForgeryToken()
+                            <div class="mb-3">
+                                <label for="FirstName" class="form-label fw-semibold">Ad</label>
+                                <input type="text" id="FirstName" name="FirstName" class="form-control" required />
+                            </div>
+                            <div class="mb-3">
+                                <label for="LastName" class="form-label fw-semibold">Soyad</label>
+                                <input type="text" id="LastName" name="LastName" class="form-control" required />
+                            </div>
+                            <div class="mb-3">
+                                <label for="PhotoUrl" class="form-label fw-semibold">Fotoğraf URL</label>
+                                <input type="url" id="PhotoUrl" name="PhotoUrl" class="form-control"
+                                    placeholder="https://ornek.com/foto.jpg" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="Availability" class="form-label fw-semibold">Müsaitlik Durumu</label>
+                                <input type="text" id="Availability" name="Availability" class="form-control"
+                                    placeholder="Örn: Hafta içi 09:00 - 18:00" required />
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary">Eğitmeni Ekle</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mevcut Eğitmenler Listesi -->
+            <div class="col-lg-8">
+                <div class="card shadow-sm">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="bi bi-people-fill me-2"></i>Mevcut Eğitmenler</h5>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover table-vcenter mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Fotoğraf</th>
+                                    <th>Ad Soyad</th>
+                                    <th>Müsaitlik</th>
+                                    <th class="text-end">İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var trainer in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            <img src="@(trainer.PhotoUrl ?? "/images/default-trainer.jpg")"
+                                                alt="@trainer.FirstName" class="rounded-circle"
+                                                style="width: 40px; height: 40px; object-fit: cover;" />
+                                        </td>
+                                        <td class="fw-medium">@trainer.FirstName @trainer.LastName</td>
+                                        <td class="text-muted">@trainer.Availability</td>
+                                        <td class="text-end">
+                                            <form asp-action="DeleteTrainer" asp-controller="Admin" method="post"
+                                                onsubmit="return confirm('Bu eğitmeni silmek istediğinizden emin misiniz?');">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="id" value="@trainer.Id" />
+                                                <button type="submit" class="btn btn-danger btn-sm">
+                                                    <i class="bi bi-trash-fill"></i> Sil
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
